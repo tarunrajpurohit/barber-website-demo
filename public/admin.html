@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Barber Shop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#f1ece0;--surface:#faf7f0;--ink:#1c1c21;--mute:#5c5850;--line:#d4ccba;--navy:#1d578f;--red:#be2e26;--ok:#2e7d4f}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pole{height:6px;background:repeating-linear-gradient(135deg,var(--red) 0 12px,var(--surface) 12px 24px,var(--navy) 24px 36px,var(--surface) 36px 48px)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border:1.5px solid var(--red);border-radius:6px;padding:9px 16px;font:600 .85rem Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--mute);border-color:var(--line)}
+.btn.sm{padding:5px 10px;font-size:.75rem}
+.btn.danger{background:transparent;color:var(--red);border-color:var(--red)}
+input[type=text],input[type=number],input[type=password],input[type=time],input[type=search],input[type=url],select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+textarea{resize:vertical;min-height:70px}
+label.f{display:block;margin-bottom:12px}
+label.f>span{display:block;font:600 .75rem Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.hint{font-size:.82rem;color:var(--mute);margin:2px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+.card h3{font-size:1rem;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login form{width:100%;max-width:360px}
+.login h1{font-size:1.6rem;margin-bottom:4px}
+.err{color:var(--red);min-height:1.4em;font-size:.9rem;margin:6px 0 0}
+
+/* shell */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--ink);color:#faf7f0;flex-wrap:wrap}
+.top h1{font-size:1.1rem}
+.top h1 small{font:500 .75rem Inter,sans-serif;text-transform:none;letter-spacing:0;opacity:.7;margin-left:8px}
+.top .acts{display:flex;gap:8px;align-items:center}
+.top .btn.alt{color:#faf7f0;border-color:rgba(250,247,240,.5)}
+.layout{display:grid;grid-template-columns:210px 1fr;max-width:1200px;margin:0 auto;gap:22px;padding:20px}
+nav.tabs{display:flex;flex-direction:column;gap:4px;position:sticky;top:16px;align-self:start}
+nav.tabs button{text-align:left;background:none;border:0;border-radius:6px;padding:9px 12px;font:600 .85rem Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+nav.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+nav.tabs button:hover:not([aria-selected=true]){background:rgba(29,87,143,.08);color:var(--ink)}
+.panel{min-width:0}
+.panel>h2{font-size:1.5rem;margin-bottom:4px}
+.panel>.sub{color:var(--mute);margin:0 0 16px}
+.savebar{position:sticky;bottom:0;z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:#fff8dc;border-top:2px solid #e3c766}
+.savebar.show{display:flex}
+.banner{background:#fdecea;border:1px solid #f3b8b3;color:#8a1f19;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:.9rem}
+.toast{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+
+/* image picker */
+.imgpick{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.imgpick img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#e8e1d2}
+.imgpick .sign{width:100%;max-width:560px}
+.imgpick .photo{width:280px;aspect-ratio:4/3;object-fit:cover}
+
+/* list editor */
+.item{border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px;margin-bottom:10px}
+.item-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.item-h b{font-family:Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-size:.9rem}
+.item-h .ctl{display:flex;gap:4px}
+.item .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.item .fields .wide{grid-column:1/-1}
+.chk{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.chk input{width:18px;height:18px;accent-color:var(--red)}
+
+/* hours */
+.hrs{display:grid;grid-template-columns:110px 90px 1fr 1fr;gap:8px 12px;align-items:center}
+.hrs .d{font-weight:600}
+
+/* bookings */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.kpi b{display:block;font:700 1.7rem Oswald,sans-serif;color:var(--navy)}
+.kpi span{font-size:.82rem;color:var(--mute)}
+.bfilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bfilters .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bfilters .seg button{border:0;background:#fff;padding:7px 12px;font-size:.85rem;border-right:1px solid var(--line)}
+.bfilters .seg button:last-child{border-right:0}
+.bfilters .seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.bfilters input{max-width:240px}
+.bday{font:600 .8rem Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.bk{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.bk.cancelled,.bk.no-show{border-left-color:#aaa;opacity:.7}
+.bk.completed{border-left-color:var(--ok)}
+.bk .t{font:700 1.1rem Oswald,sans-serif}
+.bk .t small{display:block;font:500 .78rem Inter,sans-serif;color:var(--mute)}
+.bk .who b{font-size:1rem}
+.bk .who .m{font-size:.86rem;color:var(--mute)}
+.bk .who .note{font-size:.84rem;background:#f6f1e4;border-radius:4px;padding:4px 8px;margin-top:6px;display:inline-block}
+.bk .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.bk .r .price{font:700 1.1rem Oswald,sans-serif;color:var(--red)}
+.bk .r select{width:auto;padding:5px 8px;font-size:.85rem}
+.empty{padding:30px;text-align:center;color:var(--mute);background:var(--surface);border:1px dashed var(--line);border-radius:8px}
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr;padding:14px}
+  nav.tabs{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  nav.tabs button{white-space:nowrap}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .bk{grid-template-columns:1fr}.bk .r{flex-direction:row;align-items:center;justify-content:space-between}
+  .hrs{grid-template-columns:80px 70px 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="loginView" hidden>
+  <form class="card" id="loginForm">
+    <h1>Shop Admin</h1>
+    <p class="hint" style="margin-bottom:16px">Log in to manage your shop and bookings.</p>
+    <label class="f"><span>Password</span><div style="display:flex;gap:6px"><input type="password" id="pw" autocomplete="current-password" required autofocus><button class="btn ghost sm" type="button" id="pwToggle" style="white-space:nowrap">Show</button></div></label>
+    <button class="btn" type="submit" style="width:100%;justify-content:center">Log in</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+</div>
+
+<!-- APP -->
+<div id="appView" hidden>
+  <div class="pole"></div>
+  <div class="top">
+    <h1 id="shopTitle">Admin<small>Dashboard</small></h1>
+    <div class="acts"><a class="btn alt sm" href="/" target="_blank" rel="noopener">View site ↗</a><button class="btn alt sm" id="logout" type="button">Log out</button></div>
+  </div>
+  <div class="layout">
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <main class="panel" id="panel"></main>
+  </div>
+  <div class="savebar" id="savebar"><span><b>Unsaved changes</b> — your website won’t update until you save.</span><span style="display:flex;gap:8px"><button class="btn ghost" id="discard" type="button">Discard</button><button class="btn" id="save" type="button">Save changes</button></span></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS=['scissors','clipper','comb','razor','brush','mirror','pole'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let cfg=null, saved=null, dirty=false, isDefaultPw=false, bookings=[], bFilter='upcoming', bSearch='', tab='bookings', pollTimer=null;
+
+async function api(path,opts={}){
+  const r=await fetch(path,{credentials:'same-origin',...opts,headers:{'Content-Type':'application/json','X-Requested-With':'fb-admin',...(opts.headers||{})}});
+  let data={};try{data=await r.json()}catch(e){}
+  if(r.status===401&&!path.endsWith('/login')){showLogin();throw new Error('Session expired')}
+  if(!r.ok)throw new Error(data.error||'Request failed');
+  return data}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function setDirty(v){dirty=v;$('savebar').classList.toggle('show',v)}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+// path helpers: "shop.name", "plans.items"
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+function setP(o,p,v){const ks=p.split('.');const last=ks.pop();ks.reduce((a,k)=>a[k],o)[last]=v}
+const fmtTime=m=>{const h=Math.floor(m/60),mm=m%60;return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+' '+(h>=12?'PM':'AM')};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayOf=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const money=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US');
+
+// ---------- auth ----------
+function showLogin(){$('appView').hidden=true;$('loginView').hidden=false;clearInterval(pollTimer);setTimeout(()=>$('pw').focus(),0)}
+$('pwToggle').onclick=()=>{const i=$('pw');const show=i.type==='password';i.type=show?'text':'password';$('pwToggle').textContent=show?'Hide':'Show'};
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginErr').textContent='';
+  try{const r=await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('pw').value.trim()})});isDefaultPw=r.isDefault;$('pw').value='';await boot()}
+  catch(err){$('loginErr').textContent=err.message}});
+$('logout').onclick=async()=>{if(dirty&&!confirm('You have unsaved changes. Log out anyway?'))return;await api('/api/admin/logout',{method:'POST'}).catch(()=>{});setDirty(false);showLogin()};
+
+// ---------- tabs ----------
+const TABS=[
+  ['bookings','Bookings'],['shop','Shop & Sign board'],['hero','Hero'],['gallery','Signature Cuts'],['hours','Hours & Booking'],
+  ['services','Services'],['barbers','Barbers'],['plans','Memberships'],['reviews','Reviews & Stats'],['account','Account']];
+function renderTabs(){
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" type="button" data-tab="${k}" aria-selected="${k===tab}">${l}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTabs();renderPanel()})}
+
+// ---------- generic field builders ----------
+function field(label,path,type='text',extra=''){
+  const v=getP(cfg,path)??'';
+  if(type==='textarea')return `<label class="f"><span>${label}</span><textarea data-p="${path}" ${extra}>${esc(v)}</textarea></label>`;
+  if(type==='lines')return `<label class="f"><span>${label}</span><textarea data-p="${path}" data-lines="1" rows="5" ${extra}>${esc((v||[]).join('\n'))}</textarea><p class="hint">One per line.</p></label>`;
+  return `<label class="f"><span>${label}</span><input type="${type}" data-p="${path}" value="${esc(v)}" ${extra}></label>`}
+function bindFields(root){
+  root.querySelectorAll('[data-p]').forEach(el=>el.addEventListener('input',()=>{
+    let v=el.value;
+    if(el.dataset.lines)v=v.split('\n').map(s=>s.trim()).filter(Boolean);
+    else if(el.type==='number')v=el.value===''?0:Number(el.value);
+    else if(el.type==='checkbox')v=el.checked;
+    setP(cfg,el.dataset.p,v);setDirty(true)}))}
+
+// Reusable list editor. spec: [{k,label,type,options,wide}]
+function listEditor(id,path,spec,title,blank){
+  const arr=getP(cfg,path);
+  const html=arr.map((it,i)=>`<div class="item"><div class="item-h"><b>${esc(title(it,i))}</b><span class="ctl">
+    <button class="btn ghost sm" type="button" data-act="up" data-i="${i}" ${i===0?'disabled':''} aria-label="Move up">↑</button>
+    <button class="btn ghost sm" type="button" data-act="down" data-i="${i}" ${i===arr.length-1?'disabled':''} aria-label="Move down">↓</button>
+    <button class="btn danger sm" type="button" data-act="del" data-i="${i}">Remove</button></span></div>
+    <div class="fields">${spec.map(f=>{
+      const v=it[f.k];const a=`data-li="${i}" data-lk="${f.k}" data-lt="${f.type||'text'}"`;const cls=f.wide?' wide':'';
+      if(f.type==='select'){const opts=typeof f.options==='function'?f.options():f.options;return `<label class="f${cls}"><span>${f.label}</span><select ${a}>${opts.map(o=>{const[val,lab]=Array.isArray(o)?o:[o,o];return `<option value="${esc(val)}" ${String(v)===String(val)?'selected':''}>${esc(lab)}</option>`}).join('')}</select></label>`}
+      if(f.type==='checkbox')return `<label class="chk${cls}"><input type="checkbox" ${a} ${v?'checked':''}> ${f.label}</label>`;
+      if(f.type==='textarea')return `<label class="f${cls}"><span>${f.label}</span><textarea ${a}>${esc(v)}</textarea></label>`;
+      if(f.type==='lines')return `<label class="f${cls}"><span>${f.label}</span><textarea ${a} rows="3">${esc((v||[]).join('\n'))}</textarea><p class="hint">One per line.</p></label>`;
+      return `<label class="f${cls}"><span>${f.label}</span><input type="${f.type||'text'}" ${a} value="${esc(v)}" ${f.type==='number'?'step="any" min="0"':''}></label>`}).join('')}</div></div>`).join('');
+  const box=$(id);
+  box.innerHTML=(html||'<div class="empty">Nothing here yet.</div>')+`<button class="btn alt" type="button" data-act="add">+ Add</button>`;
+  box.querySelectorAll('[data-li]').forEach(el=>{
+    const ev=el.tagName==='SELECT'||el.type==='checkbox'?'change':'input';
+    el.addEventListener(ev,()=>{
+      const it=arr[+el.dataset.li],t=el.dataset.lt;
+      it[el.dataset.lk]=t==='number'?Number(el.value||0):t==='checkbox'?el.checked:t==='lines'?el.value.split('\n').map(s=>s.trim()).filter(Boolean):el.value;
+      setDirty(true);
+      if(el.dataset.lk==='name'){const h=el.closest('.item').querySelector('.item-h b');h.textContent=title(it,+el.dataset.li)}})});
+  box.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,a=b.dataset.act;
+    if(a==='add')arr.push(blank());
+    if(a==='del'){if(!confirm('Remove this item?'))return;arr.splice(i,1)}
+    if(a==='up')[arr[i-1],arr[i]]=[arr[i],arr[i-1]];
+    if(a==='down')[arr[i+1],arr[i]]=[arr[i],arr[i+1]];
+    setDirty(true);listEditor(id,path,spec,title,blank)})}
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+
+// ---------- image upload ----------
+function shrink(file,maxW=2400){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();r.onerror=rej;
+    r.onload=()=>{const img=new Image();img.onerror=()=>rej(new Error('Not a valid image'));img.onload=()=>{
+      if(img.width<=maxW&&file.size<2.5e6)return res(r.result);
+      const sc=Math.min(1,maxW/img.width),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.88))};img.src=r.result};
+    r.readAsDataURL(file)})}
+function imagePicker(label,path,cls,hint){
+  return `<div class="card"><h3>${label}</h3><div class="imgpick"><img class="${cls}" src="${esc(getP(cfg,path))}" alt="" data-prev="${path}">
+  <div><input type="file" accept="image/png,image/jpeg,image/webp" data-up="${path}" id="up_${path.replace('.','_')}" hidden>
+  <label class="btn alt" for="up_${path.replace('.','_')}" style="cursor:pointer">Upload new image</label><p class="hint">${hint}</p></div></div></div>`}
+function bindUploads(root){
+  root.querySelectorAll('[data-up]').forEach(inp=>inp.addEventListener('change',async()=>{
+    const f=inp.files[0];if(!f)return;
+    if(!/^image\/(png|jpeg|webp)$/.test(f.type)){toast('Use a PNG, JPG or WebP image');return}
+    try{toast('Uploading…');const data=await shrink(f);const r=await api('/api/admin/upload',{method:'POST',body:JSON.stringify({data})});
+      setP(cfg,inp.dataset.up,r.url);root.querySelector(`[data-prev="${inp.dataset.up}"]`).src=r.url;setDirty(true);toast('Uploaded — click Save changes')}
+    catch(e){toast(e.message)}finally{inp.value=''}}))}
+
+// ---------- panels ----------
+function renderPanel(){
+  const P=$('panel');clearInterval(pollTimer);
+  const head=(t,s)=>`<h2>${t}</h2><p class="sub">${s}</p>`+(isDefaultPw?`<div class="banner">You’re still using the default password. <a href="#" id="goAcct">Change it now</a>.</div>`:'');
+  const views={
+    bookings:()=>{P.innerHTML=head('Bookings','Every appointment made on your website.')+`<div class="kpis" id="kpis"></div>
+      <div class="bfilters"><div class="seg" id="seg">${[['today','Today'],['upcoming','Upcoming'],['past','Past'],['cancelled','Cancelled'],['all','All']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===bFilter}">${l}</button>`).join('')}</div>
+      <input type="search" id="bsearch" placeholder="Search name or phone" value="${esc(bSearch)}"><button class="btn ghost sm" id="brefresh" type="button">Refresh</button></div><div id="blist"></div>`;
+      $('seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{bFilter=b.dataset.f;$('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderBookings()});
+      $('bsearch').oninput=e=>{bSearch=e.target.value;renderBookings()};
+      $('brefresh').onclick=()=>loadBookings(true);
+      loadBookings();pollTimer=setInterval(()=>{if(!document.hidden)loadBookings()},60000)},
+    shop:()=>{P.innerHTML=head('Shop & Sign board','Your name, contact details and the sign at the top of the page.')+
+      imagePicker('Sign board','signboard.image','sign','16:9 wide sign board (for example 1344×756). Keep the bottom ~34% empty for the live Open/Closed plaque and Book a chair button.')+
+      `<div class="card"><h3>Shop details</h3>${field('Sign board alt text (for screen readers & Google)','signboard.alt')}
+      <div class="grid2">${field('Shop name','shop.name')}${field('Tagline (next to open/closed)','shop.tagline','text','placeholder="Est. 2017 · Austin, TX"')}</div>
+      <div class="grid2">${field('Phone','shop.phone','text')}${field('Google Maps link','shop.mapsUrl','url','placeholder="https://maps.google.com/…"')}</div>
+      <div class="grid2">${field('Address line 1','shop.address1')}${field('Address line 2','shop.address2')}</div>
+      ${field('Good to know','shop.goodToKnow','textarea')}${field('Footer text','shop.footer')}</div>`},
+    hero:()=>{P.innerHTML=head('Hero','The first thing visitors see under your sign board.')+
+      `<div class="card"><h3>Text</h3>${field('Headline','hero.title')}${field('Sub-headline','hero.subtitle','textarea')}
+      <div class="grid2">${field('Main button','hero.ctaPrimary')}${field('Second button (leave empty to hide)','hero.ctaSecondary')}</div></div>`+
+      imagePicker('Hero photo','hero.image','photo','Landscape photo, 4:3 works best. Use a real photo of your shop.')+
+      `<div class="card">${field('Photo caption (leave empty to hide)','hero.caption')}</div>`},
+    gallery:()=>{
+      if(!cfg.gallery)cfg.gallery={title:'Signature cuts',subtitle:'',items:[]};
+      P.innerHTML=head('Signature Cuts','Photo lookbook shown above booking. Clicking a photo pre-selects that service.')+
+      `<div class="card"><div class="grid2">${field('Section title','gallery.title')}${field('Sub-title','gallery.subtitle')}</div></div><div id="G"></div>`;
+      const box=$('G');
+      const draw=()=>{
+        const arr=cfg.gallery.items;
+        box.innerHTML=(arr.map((it,i)=>`<div class="item"><div class="item-h"><b>${esc(it.title||'New cut')}</b><span class="ctl">
+          <button class="btn ghost sm" type="button" data-gact="up" data-i="${i}" ${i===0?'disabled':''}>↑</button>
+          <button class="btn ghost sm" type="button" data-gact="down" data-i="${i}" ${i===arr.length-1?'disabled':''}>↓</button>
+          <button class="btn danger sm" type="button" data-gact="del" data-i="${i}">Remove</button></span></div>
+          <div class="imgpick" style="align-items:center"><img src="${esc(it.image)}" alt="" style="width:92px;height:92px;object-fit:cover;border-radius:6px;border:1px solid var(--line)" data-gprev="${i}">
+          <div style="flex:1;min-width:200px"><div class="fields">
+            <label class="f"><span>Title</span><input type="text" data-gi="${i}" data-gk="title" value="${esc(it.title)}"></label>
+            <label class="f"><span>Caption</span><input type="text" data-gi="${i}" data-gk="caption" value="${esc(it.caption)}" placeholder="45 min · $38"></label>
+            <label class="f"><span>Links to service</span><select data-gi="${i}" data-gk="serviceId"><option value="">— none —</option>${cfg.services.map(s=>`<option value="${esc(s.id)}" ${it.serviceId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+          </div>
+          <input type="file" accept="image/png,image/jpeg,image/webp" data-gup="${i}" id="gup_${i}" hidden>
+          <label class="btn alt sm" for="gup_${i}" style="cursor:pointer">Upload photo</label></div></div></div>`).join('')||'<div class="empty">No photos yet.</div>')+
+          `<button class="btn alt" type="button" data-gact="add">+ Add cut photo</button>`;
+        box.querySelectorAll('[data-gi]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{
+          arr[+el.dataset.gi][el.dataset.gk]=el.value;setDirty(true);
+          if(el.dataset.gk==='title')el.closest('.item').querySelector('.item-h b').textContent=el.value||'New cut'}));
+        box.querySelectorAll('[data-gact]').forEach(b=>b.onclick=()=>{
+          const i=+b.dataset.i,a=b.dataset.gact;
+          if(a==='add')arr.push({id:uid('g_'),title:'New cut',caption:'',image:'/uploads/hero.jpg',serviceId:''});
+          if(a==='del'){if(!confirm('Remove this photo?'))return;arr.splice(i,1)}
+          if(a==='up')[arr[i-1],arr[i]]=[arr[i],arr[i-1]];
+          if(a==='down')[arr[i+1],arr[i]]=[arr[i],arr[i+1]];
+          setDirty(true);draw()});
+        box.querySelectorAll('[data-gup]').forEach(inp=>inp.addEventListener('change',async()=>{
+          const f=inp.files[0];if(!f)return;
+          try{toast('Uploading…');const data=await shrink(f,1200);const r=await api('/api/admin/upload',{method:'POST',body:JSON.stringify({data})});
+            const idx=+inp.dataset.gup;arr[idx].image=r.url;box.querySelector(`[data-gprev="${idx}"]`).src=r.url;setDirty(true);toast('Uploaded — click Save changes')}
+          catch(e){toast(e.message)}finally{inp.value=''}}));
+      };
+      draw()},
+    hours:()=>{
+      if(!cfg.booking.upsell)cfg.booking.upsell={enabled:false,name:'Hot towel finish',price:10,minutes:10};
+      P.innerHTML=head('Hours & Booking','When you’re open and how online booking works.')+
+      `<div class="card"><h3>Opening hours</h3><div class="hrs"><span class="hint">Day</span><span class="hint">Closed</span><span class="hint">Opens</span><span class="hint">Closes</span>
+      ${[1,2,3,4,5,6,0].map(d=>{const h=cfg.hours[d];return `<span class="d">${DAYS[d]}</span><input type="checkbox" data-hd="${d}" data-hk="closed" ${h.closed?'checked':''} style="width:18px;height:18px;accent-color:var(--red)">
+      <input type="time" data-hd="${d}" data-hk="open" value="${h.open}" ${h.closed?'disabled':''}><input type="time" data-hd="${d}" data-hk="close" value="${h.close}" ${h.closed?'disabled':''}>`}).join('')}</div></div>
+      <div class="card"><h3>Online booking</h3><div class="grid3">
+      <label class="f"><span>Time slot length</span><select id="slotMin">${[15,20,30,45,60].map(n=>`<option value="${n}" ${cfg.booking.slotMinutes===n?'selected':''}>${n} minutes</option>`).join('')}</select></label>
+      ${field('Book up to (days ahead)','booking.daysAhead','number','min="1" max="365"')}</div>${field('Note under the total','booking.note')}</div>
+      <div class="card"><h3>Summary 1-click add-on (upsell)</h3>
+      <label class="chk"><input type="checkbox" id="upEn" ${cfg.booking.upsell.enabled?'checked':''}> Show optional add-on in the booking summary</label>
+      <div class="grid3">${field('Add-on name','booking.upsell.name')}${field('Price ($)','booking.upsell.price','number','min="0" step="any"')}${field('Extra minutes','booking.upsell.minutes','number','min="0" max="60"')}</div></div>`;
+      P.querySelectorAll('[data-hd]').forEach(el=>el.addEventListener(el.type==='checkbox'?'change':'input',()=>{
+        const h=cfg.hours[+el.dataset.hd];h[el.dataset.hk]=el.type==='checkbox'?el.checked:el.value;
+        if(el.type==='checkbox')P.querySelectorAll(`[data-hd="${el.dataset.hd}"][type=time]`).forEach(t=>t.disabled=el.checked);setDirty(true)}));
+      $('slotMin').onchange=e=>{cfg.booking.slotMinutes=Number(e.target.value);setDirty(true)};
+      $('upEn').onchange=e=>{cfg.booking.upsell.enabled=e.target.checked;setDirty(true)}},
+    services:()=>{P.innerHTML=head('Services','What customers can book, with time and price.')+`<div id="L"></div>`;
+      listEditor('L','services',[{k:'name',label:'Name',wide:true},{k:'minutes',label:'Minutes',type:'number'},{k:'price',label:'Price ($)',type:'number'},{k:'icon',label:'Icon',type:'select',options:ICONS},{k:'badge',label:'Badge (optional, e.g. Popular · Save $4)'}],it=>it.name||'New service',()=>({id:uid('svc_'),name:'New service',minutes:30,price:30,icon:'scissors',badge:''}))},
+    barbers:()=>{P.innerHTML=head('Barbers','Your team. Customers can pick one or choose “No preference”.')+`<div id="L"></div>`;
+      listEditor('L','barbers',[{k:'name',label:'Name'},{k:'desc',label:'Speciality (short)'}],it=>it.name||'New barber',()=>({id:uid('bar_'),name:'New barber',desc:''}))},
+    plans:()=>{P.innerHTML=head('Memberships','Monthly plans and gift cards. Remove all to hide this section.')+
+      `<div class="card"><div class="grid2">${field('Section title','plans.title')}${field('Section sub-title','plans.subtitle')}</div></div><div id="L"></div>`;
+      listEditor('L','plans.items',[{k:'name',label:'Name'},{k:'price',label:'Price (e.g. $49)'},{k:'period',label:'Period (e.g. /mo)'},{k:'icon',label:'Icon',type:'select',options:ICONS},
+        {k:'features',label:'Features',type:'lines',wide:true},{k:'button',label:'Button text'},{k:'serviceId',label:'Button pre-selects service',type:'select',options:()=>[['','— none —'],...cfg.services.map(s=>[s.id,s.name])]},{k:'featured',label:'Highlight as “Most popular”',type:'checkbox'}],
+        it=>it.name||'New plan',()=>({id:uid('plan_'),name:'New plan',price:'$0',period:'/mo',features:[],button:'Join',serviceId:'',featured:false,icon:'comb'}))},
+    reviews:()=>{P.innerHTML=head('Reviews & Stats','Social proof shown on the page.')+
+      `<div class="card"><h3>Reviews section</h3><div class="grid2">${field('Title','reviews.title')}${field('Sub-title','reviews.subtitle')}</div>
+      <div class="grid3">${field('Google rating (e.g. 4.9)','reviews.googleRating')}${field('Review count (e.g. 312)','reviews.googleCount')}${field('Google review link','reviews.googleUrl','url')}</div></div><div id="L"></div>
+      <h2 style="font-size:1.2rem;margin:24px 0 10px">Numbers bar</h2><div id="L2"></div>
+      <div class="card" style="margin-top:16px"><h3>Service ribbon words</h3>${field('Ribbon words','ticker','lines')}</div>`;
+      listEditor('L','reviews.items',[{k:'name',label:'Customer name'},{k:'stars',label:'Stars',type:'select',options:[5,4,3,2,1]},{k:'text',label:'Review',type:'textarea',wide:true}],it=>it.name||'New review',()=>({stars:5,text:'',name:''}));
+      listEditor('L2','stats',[{k:'value',label:'Number',type:'number'},{k:'suffix',label:'After number (e.g. +, %, yrs)'},{k:'decimals',label:'Decimals',type:'select',options:[[0,'0'],[1,'1'],[2,'2']]},{k:'label',label:'Label'},{k:'icon',label:'Icon',type:'select',options:ICONS}],it=>it.label||'New stat',()=>({icon:'scissors',value:0,suffix:'',decimals:0,label:'New stat'}))},
+    account:()=>{P.innerHTML=head('Account','Change the admin password.')+`<form class="card" id="pwForm" style="max-width:420px">
+      <label class="f"><span>Current password</span><input type="password" id="pwCur" autocomplete="current-password" required></label>
+      <label class="f"><span>New password</span><input type="password" id="pwNew" autocomplete="new-password" minlength="8" required></label>
+      <label class="f"><span>Repeat new password</span><input type="password" id="pwNew2" autocomplete="new-password" minlength="8" required></label>
+      <button class="btn" type="submit">Update password</button><p class="err" id="pwErr" role="alert"></p></form>`;
+      $('pwForm').onsubmit=async e=>{e.preventDefault();$('pwErr').textContent='';
+        if($('pwNew').value!==$('pwNew2').value){$('pwErr').textContent='New passwords don’t match.';return}
+        try{await api('/api/admin/password',{method:'POST',body:JSON.stringify({current:$('pwCur').value,next:$('pwNew').value})});isDefaultPw=false;toast('Password updated');renderPanel()}
+        catch(err){$('pwErr').textContent=err.message}}}
+  };
+  views[tab]();bindFields(P);bindUploads(P);
+  const ga=$('goAcct');if(ga)ga.onclick=e=>{e.preventDefault();tab='account';renderTabs();renderPanel()};
+}
+
+// ---------- bookings ----------
+async function loadBookings(manual){
+  try{bookings=await api('/api/admin/bookings');renderBookings();if(manual)toast('Bookings refreshed')}catch(e){if($('blist'))$('blist').innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
+function renderBookings(){
+  if(!$('blist'))return;
+  const today=iso(new Date()),now=new Date(),nowM=now.getHours()*60+now.getMinutes();
+  const isPast=b=>b.date<today||(b.date===today&&b.start+b.len<=nowM);
+  const live=bookings.filter(b=>b.status==='confirmed');
+  const todays=live.filter(b=>b.date===today),upcoming=live.filter(b=>!isPast(b));
+  $('kpis').innerHTML=`<div class="kpi"><b>${todays.length}</b><span>Bookings today</span></div><div class="kpi"><b>${upcoming.length}</b><span>Upcoming</span></div>
+    <div class="kpi"><b>${money(upcoming.reduce((t,b)=>t+b.price,0))}</b><span>Upcoming revenue</span></div><div class="kpi"><b>${bookings.length}</b><span>All-time bookings</span></div>`;
+  const q=bSearch.trim().toLowerCase(),qd=q.replace(/\D/g,'');
+  let list=bookings.filter(b=>{
+    if(q&&!(b.name.toLowerCase().includes(q)||(qd&&b.phone.replace(/\D/g,'').includes(qd))))return false;
+    if(bFilter==='today')return b.date===today&&b.status!=='cancelled';
+    if(bFilter==='upcoming')return b.status==='confirmed'&&!isPast(b);
+    if(bFilter==='past')return isPast(b)&&b.status!=='cancelled';
+    if(bFilter==='cancelled')return b.status==='cancelled';
+    return true});
+  const key=b=>b.date+String(b.start).padStart(4,'0');
+  list.sort((a,b)=>bFilter==='upcoming'||bFilter==='today'?key(a).localeCompare(key(b)):key(b).localeCompare(key(a)));
+  if(!list.length){$('blist').innerHTML='<div class="empty">No bookings here.</div>';return}
+  let html='',last='';
+  for(const b of list){
+    if(b.date!==last){last=b.date;html+=`<div class="bday">${b.date===today?'Today · ':''}${dayOf(b.date).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div>`}
+    html+=`<div class="bk ${esc(b.status)}"><div class="t">${fmtTime(b.start)}<small>${b.len} min</small></div>
+      <div class="who"><b>${esc(b.name)}</b> · <a href="tel:${esc(b.phone.replace(/[^\d+]/g,''))}">${esc(b.phone)}</a>
+      <div class="m">${esc(b.serviceNames)} · with ${esc(b.barberName)}</div>${b.note?`<div class="note">“${esc(b.note)}”</div>`:''}</div>
+      <div class="r"><span class="price">${money(b.price)}</span><select data-st="${b.id}" aria-label="Status">${['confirmed','completed','no-show','cancelled'].map(s=>`<option value="${s}" ${b.status===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select>
+      <button class="btn danger sm" type="button" data-del="${b.id}">Delete</button></div></div>`}
+  $('blist').innerHTML=html;
+  $('blist').querySelectorAll('[data-st]').forEach(s=>s.onchange=async()=>{
+    try{const u=await api('/api/admin/bookings/'+s.dataset.st,{method:'PATCH',body:JSON.stringify({status:s.value})});Object.assign(bookings.find(b=>b.id===u.id),u);renderBookings();toast('Status updated')}catch(e){toast(e.message)}});
+  $('blist').querySelectorAll('[data-del]').forEach(btn=>btn.onclick=async()=>{
+    if(!confirm('Delete this booking permanently? (Use “Cancelled” to keep a record.)'))return;
+    try{await api('/api/admin/bookings/'+btn.dataset.del,{method:'DELETE'});bookings=bookings.filter(b=>b.id!==btn.dataset.del);renderBookings();toast('Booking deleted')}catch(e){toast(e.message)}})}
+
+// ---------- save ----------
+$('save').onclick=async()=>{
+  const b=$('save');b.disabled=true;b.textContent='Saving…';
+  try{cfg=await api('/api/admin/site',{method:'PUT',body:JSON.stringify(cfg)});saved=JSON.stringify(cfg);setDirty(false);updateTitle();renderPanel();toast('Saved — your website is updated')}
+  catch(e){toast(e.message)}finally{b.disabled=false;b.textContent='Save changes'}};
+$('discard').onclick=()=>{if(!confirm('Discard all unsaved changes?'))return;cfg=JSON.parse(saved);setDirty(false);renderPanel()};
+function updateTitle(){$('shopTitle').innerHTML=`${esc(cfg.shop.name)}<small>Admin</small>`;document.title='Admin · '+cfg.shop.name}
+
+async function boot(){
+  const me=await api('/api/admin/me');isDefaultPw=me.isDefault;
+  cfg=await (await fetch('/api/site')).json();saved=JSON.stringify(cfg);
+  $('loginView').hidden=true;$('appView').hidden=false;updateTitle();renderTabs();renderPanel()}
+boot().catch(()=>showLogin());
+</script>
+</body>
+</html>

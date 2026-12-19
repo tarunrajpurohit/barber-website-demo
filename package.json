@@ -1,0 +1,13 @@
+{
+  "name": "foundry-barber",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Barber shop website with online booking and admin panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
